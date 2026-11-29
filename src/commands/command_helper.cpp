@@ -35,7 +35,12 @@ QStringList kenji::AOClient::buildAreaList(theory::AreaId area_idx)
     break;
   }
 
-  entries.append("[" + QString::number(area->playerCount()) + " users][" + AreaData::MAP_STATUSES.key(area->status()) + "]");
+  QString status = AreaData::MAP_STATUSES.key(area->status());
+  if (!area->extraStatus().isEmpty())
+  {
+    status += " - " + area->extraStatus();
+  }
+  entries.append("[" + QString::number(area->playerCount()) + " users][" + status + "]");
   const QList<AOClient *> l_clients = server->getClients();
   for (AOClient *l_client : l_clients)
   {

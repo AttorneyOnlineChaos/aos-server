@@ -327,9 +327,15 @@ theory::AreaStatus kenji::AreaData::status() const
   return m_status;
 }
 
-void kenji::AreaData::changeStatus(theory::AreaStatus status)
+QString kenji::AreaData::extraStatus() const
+{
+  return m_extraStatus;
+}
+
+void kenji::AreaData::changeStatus(theory::AreaStatus status, const QString &extraStatus)
 {
   m_status = status;
+  m_extraStatus = extraStatus;
   Q_EMIT statusChanged();
 }
 

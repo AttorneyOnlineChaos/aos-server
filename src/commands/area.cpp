@@ -497,25 +497,32 @@ void kenji::AOClient::cmdStatus(int argc, QStringList argv)
   };
 
   AreaData *l_area = server->getAreaById(areaId());
-  const QString l_arg = argv[0].toUpper();
+  const QString l_main_status = argv[0].toUpper();
+  const QString l_extra_status = argv.mid(1).join(" ").trimmed().toUpper();
 
   theory::AreaStatus l_status;
-  if (l_shortcuts.contains(l_arg))
+  if (l_shortcuts.contains(l_main_status))
   {
-    l_status = l_shortcuts.value(l_arg);
+    l_status = l_shortcuts.value(l_main_status);
   }
-  else if (AreaData::MAP_STATUSES.contains(l_arg))
+  else if (AreaData::MAP_STATUSES.contains(l_main_status))
   {
-    l_status = AreaData::MAP_STATUSES.value(l_arg);
+    l_status = AreaData::MAP_STATUSES.value(l_main_status);
   }
   else
   {
-    sendServerMessage(QStringLiteral("Unknown status '%1'; expected one of: %2").arg(l_arg, AreaData::MAP_STATUSES.keys().join(", ")));
+    sendServerMessage(QStringLiteral("Unknown status '%1'; expected one of: %2")
+                          .arg(l_main_status, AreaData::MAP_STATUSES.keys().join(", ")));
     return;
   }
 
-  l_area->changeStatus(l_status);
-  sendServerMessageArea(m_character.toString() + " changed status to " + l_arg);
+  l_area->changeStatus(l_status, l_extra_status);
+  QString l_display_status = l_main_status;
+  if (!l_extra_status.isEmpty())
+  {
+    l_display_status += " - " + l_extra_status;
+  }
+  sendServerMessageArea(m_character.toString() + " changed status to " + l_display_status);
 }
 
 void kenji::AOClient::cmdJudgeLog(int argc, QStringList argv)

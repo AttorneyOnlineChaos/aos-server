@@ -18,7 +18,7 @@ int main(int argc, char *argv[])
 
     QCoreApplication app(argc, argv);
     QCoreApplication::setApplicationName("kenji");
-    QCoreApplication::setApplicationVersion("jackfruit (1.9)");
+    QCoreApplication::setApplicationVersion("Durian 1.0");
 
     theory::PacketFactory packet_factory;
     theory::registerPackets(packet_factory);

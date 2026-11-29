@@ -324,10 +324,12 @@ public:
    */
   theory::AreaStatus status() const;
 
+  QString extraStatus() const;
+
   /**
-   * @brief Changes the area of the status to a new one.
+   * @brief Changes the area status and its optional description.
    */
-  void changeStatus(theory::AreaStatus status);
+  void changeStatus(theory::AreaStatus status, const QString &extraStatus = QString());
 
   /**
    * @brief Returns a copy of the list of invited clients.
@@ -837,6 +839,7 @@ private:
    * @brief The status of the area.
    */
   theory::AreaStatus m_status;
+  QString m_extraStatus;
 
   /**
    * @brief The IDs of all the owners (or Case Makers / CMs) of the area.

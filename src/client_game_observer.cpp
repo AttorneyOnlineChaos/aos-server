@@ -185,6 +185,7 @@ void kenji::ClientGameObserver::shipAreaUpdate(const AreaData &area, theory::Are
     break;
   case theory::AreaUpdatePacket::Status:
     packet.data = theory::encodeJson(area.status());
+    packet.extraStatus = area.extraStatus();
     break;
   case theory::AreaUpdatePacket::Ownership:
     packet.data = theory::encodeJson(area.owners());
